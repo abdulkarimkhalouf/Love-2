@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive typography reveal game spelling out Abdul Karim Khalouf. Experience modern animations and micro-interactions.">
+    <title>The Reveal - Abdul Karim Khalouf</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1 class="title">The Reveal</h1>
+            <p class="subtitle">Press the button to unveil the hidden name, letter by letter.</p>
+        </header>
+
+        <section class="game-card">
+            <!-- The Hidden Name Display Grid -->
+            <div class="name-display" id="name-display">
+                <!-- Word 1: ABDUL -->
+                <div class="word" id="word-1">
+                    <div class="letter-slot" data-char="A"></div>
+                    <div class="letter-slot" data-char="B"></div>
+                    <div class="letter-slot" data-char="D"></div>
+                    <div class="letter-slot" data-char="U"></div>
+                    <div class="letter-slot" data-char="L"></div>
+                </div>
+                <!-- Word 2: KARIM -->
+                <div class="word" id="word-2">
+                    <div class="letter-slot" data-char="K"></div>
+                    <div class="letter-slot" data-char="A"></div>
+                    <div class="letter-slot" data-char="R"></div>
+                    <div class="letter-slot" data-char="I"></div>
+                    <div class="letter-slot" data-char="M"></div>
+                </div>
+                <!-- Word 3: KHALOUF -->
+                <div class="word" id="word-3">
+                    <div class="letter-slot" data-char="K"></div>
+                    <div class="letter-slot" data-char="H"></div>
+                    <div class="letter-slot" data-char="A"></div>
+                    <div class="letter-slot" data-char="L"></div>
+                    <div class="letter-slot" data-char="O"></div>
+                    <div class="letter-slot" data-char="U"></div>
+                    <div class="letter-slot" data-char="F"></div>
+                </div>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <div class="progress-text" id="progress-text">0 of 17 letters revealed</div>
+            </div>
+
+            <!-- Interactive Controls -->
+            <div class="controls">
+                <button id="reveal-btn" class="btn btn-primary" aria-label="Reveal next letter">
+                    <span class="btn-text">Reveal Letter</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+                
+                <button id="reset-btn" class="btn btn-secondary" aria-label="Reset game">
+                    <span class="btn-text">Reset</span>
+                    <span class="btn-icon">🔄</span>
+                </button>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>Designed with excellence &bull; Interactive Typography</p>
+        </footer>
+    </main>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
